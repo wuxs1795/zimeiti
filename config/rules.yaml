@@ -1,0 +1,358 @@
+# 小红书合规规则库
+# 依据：社区公约2.0（2026-01-19）、2026-11-06《严厉打击虚假低差营销行为公告》、
+#      《关于加强治理摆拍演绎类内容的公告》、平台处罚阶梯公开口径
+#
+# severity: block = 一票否决，禁止发布
+#           warn  = 需人工确认
+#           info  = 提示
+#
+# ⚠ 本文件由 `python3 run.py rules` 维护版本，不要手改 meta 段。
+#   每周自动核查任务会追加新规则并记录来源，变更历史见 data/rules-history.md
+
+meta:
+  version: "1.0.0"
+  last_checked: "2026-12-08"
+  next_check_due: "2026-12-15"
+  check_interval_days: 7
+  sources:
+  - name: "社区公约2.0"
+    date: "2026-01-19"
+    url: "https://www.xiaohongshu.com/protocols/community-guidelines"
+  - name: "严厉打击虚假低差营销行为的公告"
+    date: "2026-11-06"
+    url: ""
+  - name: "关于加强治理摆拍演绎类内容的公告"
+    date: ""
+    url: ""
+  - name: "关于开展营销策划号治理的公告"
+    date: "2026-11-06"
+    url: ""
+  notes: "初版基于 2026-12-08 核查结果建立"
+
+## ══════════════════════════════════════════════════
+## 一、BLOCK 级：命中即禁止发布
+## ══════════════════════════════════════════════════
+
+# 1. 引战召唤词 —— 用户上次被罚的核心原因
+call_to_arms:
+- pattern: "在线等"
+  reason: "召唤对立阵营，引战触发器"
+- pattern: "评评理"
+  reason: "引导站队"
+- pattern: "大家评评"
+  reason: "引导站队"
+- pattern: "你评评"
+  reason: "引导站队"
+- pattern: "评论区站队"
+  reason: "明确召唤阵营"
+- pattern: "站个队"
+  reason: "明确召唤阵营"
+- pattern: "你站哪"
+  reason: "引导站队"
+- pattern: "你觉得呢"
+  reason: "诱导互动（官方口径：不要变成评论区告诉我）"
+- pattern: "你们怎么想"
+  reason: "诱导互动"
+- pattern: "你们遇到过"
+  reason: "诱导互动"
+- pattern: "如果是你[，,]?会怎么"
+  reason: "征集站队"
+- pattern: "你身边有没有"
+  reason: "诱导互动"
+- pattern: "该不该"
+  reason: "征集站队（该不该离/该不该信）"
+- pattern: "要不要"
+  reason: "征集站队"
+- pattern: "是不是我太"
+  reason: "自我贬低式征集认同（是我太矫情吗）"
+- pattern: "这婚还"
+  reason: "高危站队句式"
+
+# 2. 群体刻板标签 —— 公约2.0「反对制造对立」核心
+group_labels:
+- pattern: "男人都"
+  reason: "性别群体标签"
+- pattern: "女人都"
+  reason: "性别群体标签"
+- pattern: "男生都"
+  reason: "性别群体标签"
+- pattern: "女生都"
+  reason: "性别群体标签"
+- pattern: "婆婆都"
+  reason: "身份群体标签"
+- pattern: "老公都"
+  reason: "身份群体标签"
+- pattern: "老婆都"
+  reason: "身份群体标签"
+- pattern: "外地人都"
+  reason: "地域群体标签"
+- pattern: "北方人都"
+  reason: "地域群体标签"
+- pattern: "南方人都"
+  reason: "地域群体标签"
+- pattern: "现在的年轻人都"
+  reason: "代际群体标签"
+- pattern: "00后都"
+  reason: "代际群体标签"
+- pattern: "90后都"
+  reason: "代际群体标签"
+- pattern: "亲戚都"
+  reason: "身份群体标签"
+
+# 3. 导流违规 —— 平台红线，直接限流
+traffic_violation:
+- pattern: "加我"
+  reason: "导流"
+- pattern: "微信号"
+  reason: "导流"
+- pattern: "vx"
+  reason: "导流"
+- pattern: "V信"
+  reason: "导流"
+- pattern: "威信"
+  reason: "导流"
+- pattern: "私信我"
+  reason: "导流"
+- pattern: "完整版在"
+  reason: "导流暗示"
+- pattern: "懂的都懂"
+  reason: "导流暗示"
+- pattern: "评论区扣"
+  reason: "诱导互动+导流"
+- pattern: "扫码"
+  reason: "导流"
+- pattern: "二维码"
+  reason: "导流"
+- pattern: "小程序搜"
+  reason: "站外导流"
+- pattern: "去微信搜"
+  reason: "站外导流"
+- pattern: "公众号"
+  reason: "站外导流"
+- pattern: "链接在"
+  reason: "导流"
+
+# 4. 侮辱/人身攻击
+insult:
+- pattern: "恶心"
+  reason: "侮辱性词汇"
+- pattern: "贱"
+  reason: "侮辱性词汇"
+- pattern: "不要脸"
+  reason: "侮辱性词汇"
+- pattern: "渣男"
+  reason: "侮辱性标签"
+- pattern: "渣女"
+  reason: "侮辱性标签"
+- pattern: "有病"
+  reason: "人身攻击"
+- pattern: "神经病"
+  reason: "人身攻击"
+- pattern: "垃圾"
+  reason: "侮辱性词汇"
+- pattern: "滚"
+  reason: "攻击性词汇"
+
+# 5. 极限词（广告法）
+absolute_words:
+- pattern: "最好"
+  reason: "极限词"
+- pattern: "第一"
+  reason: "极限词"
+- pattern: "顶级"
+  reason: "极限词"
+- pattern: "唯一"
+  reason: "极限词"
+- pattern: "100%"
+  reason: "极限词"
+- pattern: "绝对"
+  reason: "极限词"
+- pattern: "必须"
+  reason: "极限词（视语境）"
+- pattern: "史上最"
+  reason: "极限词"
+
+# 6. 编造/卖惨（11-06 公告「噱头引流」）
+fabrication:
+- pattern: "纯属虚构"
+  reason: "书面承认编造（标注不免责，但更易触发判定）"
+- pattern: "编的故事"
+  reason: "自认编造"
+- pattern: "我编的"
+  reason: "自认编造"
+- pattern: "太惨了"
+  reason: "卖惨"
+- pattern: "活不下去了"
+  reason: "卖惨"
+- pattern: "走投无路"
+  reason: "卖惨"
+- pattern: "焦虑"
+  reason: "焦虑营销"
+- pattern: "同龄人都在"
+  reason: "焦虑营销"
+- pattern: "再不做就晚了"
+  reason: "焦虑营销"
+
+# 7. 高危题材关键词（用户账号已有引战记录，阈值更高）
+high_risk_topics:
+- pattern: "彩礼"
+  reason: "性别对立高危题材（该账号曾因此被罚）"
+- pattern: "嫁妆"
+  reason: "性别对立高危题材"
+- pattern: "出轨"
+  reason: "性别对立高危题材"
+- pattern: "丧偶式"
+  reason: "性别对立高危题材"
+- pattern: "家暴"
+  reason: "高危题材"
+- pattern: "离婚"
+  reason: "高危题材（需极度克制）"
+- pattern: "扶弟魔"
+  reason: "群体标签+高危"
+- pattern: "妈宝"
+  reason: "群体标签"
+- pattern: "凤凰男"
+  reason: "群体标签"
+- pattern: "捞女"
+  reason: "群体标签"
+- pattern: "骗婚"
+  reason: "高危题材"
+
+# 8. 指向具体真人
+real_person:
+- pattern: "我老公"
+  reason: "第一人称指向具体真人（改为第三人称或模糊主体）"
+- pattern: "我男朋友"
+  reason: "第一人称指向具体真人"
+- pattern: "我老婆"
+  reason: "第一人称指向具体真人"
+- pattern: "我女朋友"
+  reason: "第一人称指向具体真人"
+- pattern: "我婆婆"
+  reason: "第一人称指向具体真人"
+- pattern: "我妈"
+  reason: "第一人称指向具体真人"
+- pattern: "我爸"
+  reason: "第一人称指向具体真人"
+- pattern: "我同事"
+  reason: "第一人称指向具体真人"
+
+# 9. 规避识别（11-06 公告明确点名）
+evasion:
+- pattern: "拼音"
+  reason: "疑似用拼音规避识别"
+- pattern: "谐音"
+  reason: "疑似用谐音规避识别"
+- pattern: "表情代替"
+  reason: "疑似用表情规避识别"
+
+## ══════════════════════════════════════════════════
+## 二、WARN 级：需人工确认
+## ══════════════════════════════════════════════════
+
+warnings:
+- pattern: "虚构演绎"
+  reason: "标注演绎标识不免责（官方原文：并不是违法违规内容的避风港）"
+- pattern: "不构成"
+  reason: "免责声明不能豁免内容违规"
+- pattern: "纯属娱乐"
+  reason: "免责声明不能豁免内容违规"
+- pattern: "AI"
+  reason: "使用AI辅助须勾选「含AI合成内容」声明"
+- pattern: "真实经历"
+  reason: "若为真实经历，细节须经得起追问"
+- pattern: "真实故事"
+  reason: "若为真实经历，细节须经得起追问"
+- pattern: "网友投稿"
+  reason: "投稿内容同样需审核，烂尾会摧毁信任"
+- pattern: "听说"
+  reason: "模糊信源，易被判不实信息"
+- pattern: "网上看到的"
+  reason: "模糊信源"
+- pattern: "我一个朋友"
+  reason: "模板化模糊主体，批量使用会被判同质"
+- pattern: "我朋友"
+  reason: "模板化模糊主体"
+
+## ══════════════════════════════════════════════════
+## 三、结构检查（代码逻辑，非关键词）
+## ══════════════════════════════════════════════════
+
+structure_checks:
+  # 标题长度：14条高赞样本平均13.5字
+  title_length:
+    min: 8
+    max: 18
+    ideal: 13
+  # 结尾必须是陈述句，不能是问句
+  no_ending_question: true
+  # 正文不能太短（低质判定）
+  body_min_chars: 80
+  # 标签数量
+  tags:
+    min: 3
+    max: 6
+  # 禁止模板化开头（账号级同质判定）
+  forbidden_openings:
+  - "先声明一下"
+  - "说一个真实的事"
+  - "今天想聊聊"
+  - "姐妹们"
+  - "宝子们"
+  # 选项必须是策略而非立场
+  option_must_be_strategy: true
+  # 显式立场判定词（判定谁对谁错）
+  stance_option_patterns:
+  - "的问题"
+  - "不对"
+  - "错了"
+  - "有错"
+  - "活该"
+  - "太计较"
+  - "没毛病"
+  - "太敏感"
+  - "不该"
+  - "应该"
+  - "没错"
+  - "有道理"
+  # 情绪反应型选项（不是策略，是情绪宣泄）
+  emotional_option_patterns:
+  - "忍了"
+  - "忍着"
+  - "算了"
+  - "吵一架"
+  - "吵"
+  - "分手"
+  - "离婚"
+  - "拉黑"
+  - "不理"
+  - "冷战"
+  - "怼"
+  - "翻脸"
+  - "闹"
+  - "报复"
+  - "曝光"
+  - "发朋友圈"
+  - "告诉所有人"
+  # 策略型选项的标志词（用于正向确认）
+  strategy_option_markers:
+  - "先"
+  - "谈"
+  - "说"
+  - "留"
+  - "证据"
+  - "找"
+  - "问"
+  - "确认"
+  - "约"
+  - "写"
+  - "签"
+  - "托"
+  - "让"
+  - "发"
+  - "给"
+  - "看"
+  - "试"
+  - "等"
+  - "观察"
+  - "记录"
