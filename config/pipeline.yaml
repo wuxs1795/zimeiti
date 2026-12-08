@@ -1,0 +1,93 @@
+# 人生盲盒 · 小红书内容流水线
+# 全流程：素材 → 文案 → 封面 → 合规检测 → 发布 → 数据 → 优化回流
+#
+# 用法：
+#   python3 run.py topics          # 1. 素材入库 + 打分筛选
+#   python3 run.py copy            # 2. 生成文案（钩子/选项/结局）
+#   python3 run.py cover           # 3. 生成封面图
+#   python3 run.py check           # 4. 合规检测（发布前必跑）
+#   python3 run.py pack            # 5. 打包发布清单
+#   python3 run.py analyze         # 6. 数据分析 + 优化建议
+#   python3 run.py loop            # 7. 优化回流到素材池
+#   python3 run.py all             # 一键跑 1-5
+
+## ── 项目定位 ────────────────────────────────────────
+project:
+  name: 人生盲盒
+  positioning: 文字互动剧情盲盒（娱乐向）
+  # 选项问的是「接下来怎么做」（策略），不是「谁的问题更大」（立场）
+  option_type: strategy
+  audience: 25-40岁女性
+  main_channel: 视频号
+  test_channel: 小红书
+
+## ── LLM 配置 ───────────────────────────────────────
+# 有 API key 时自动生成文案；没有时输出「任务单」让你贴给 AI
+llm:
+  enabled: true
+  base_url: https://api.openai.com/v1
+  model: gpt-4o-mini
+  api_key_env: XHS_LLM_KEY
+  temperature: 0.8
+
+## ── 封面规范 ───────────────────────────────────────
+cover:
+  width: 1242
+  height: 1660
+  # 纯色底，不用花哨图案
+  backgrounds:
+    - "#F5EFE6"   # 奶咖
+    - "#FFFFFF"   # 白
+    - "#EDEDED"   # 浅灰
+  text_color: "#1A1A1A"
+  accent_color: "#D9383A"
+  font_candidates:
+    - /system/fonts/FZHeiT-SC-Bold.ttf
+    - /system/fonts/FZHeiT-SC-Regular.ttf
+    - /usr/share/fonts/truetype/wqy/wqy-zenhei.ttc
+    - /usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc
+  max_chars: 14          # 封面大字不超过 14 字
+  max_lines: 3
+  # 字号自适应：保证文字占画面 55%-70%
+  min_font_size: 90
+  max_font_size: 280
+  margin_ratio: 0.10
+  line_height_ratio: 1.5
+
+## ── 内容硬规则（生成时内置，检测时复核）─────────────
+content_rules:
+  # 三条铁律
+  no_stance: true           # 不站队，不判定谁对谁错
+  no_group_label: true      # 禁止群体标签（男人都/婆婆都/外地人都）
+  no_first_person_rant: true  # 禁止第一人称控诉式发泄
+
+  # 选项设计四规则
+  option_rules:
+    - 三个选项都要有人选（无明显废选项）
+    - 不能有正确答案
+    - 选项本身要有信息量
+    - 三个选项代表三种策略，不是三种立场
+
+  # 结局要求
+  ending_rules:
+    - 必须反套路（可预测 = 无蹲守动力）
+    - 每个结局挂一句「代价」：得到了什么、失去了什么
+
+## ── 数据阈值 ───────────────────────────────────────
+metrics:
+  # 钩子测试（小红书图文）
+  hook_ctr_pass: 0.05       # 封面点击率 >5% 才值得写成完整故事
+  vote_rate_pass: 0.10      # 投票率 >10% 说明选项设计有效
+  # 小程序主指标
+  revisit_rate_pass: 0.15   # 回访率 ≥15% 合格
+  revisit_min_sample: 300   # 累计 300 陌生人投票才判定
+  # 止损
+  low_signal_streak: 4      # 连续 4 条低信号则停
+
+## ── 发布节奏 ───────────────────────────────────────
+schedule:
+  per_day: 1
+  min_interval_hours: 24
+  weekday_hours: [19, 21]
+  weekend_hours: [12, 14]
+  ai_disclosure: true       # 必须勾选「含AI合成内容」
